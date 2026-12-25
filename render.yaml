@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: jaring-osis
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/public/home
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TOKEN_PEPPER
+        generateValue: true
+      - key: STORAGE_DRIVER
+        value: s3
+      - key: STORAGE_PRIVATE_BUCKET
+        value: pending-uploads
+      - key: STORAGE_PUBLIC_BUCKET
+        value: public-media
+      - key: STORAGE_S3_ENDPOINT
+        sync: false
+      - key: STORAGE_S3_REGION
+        value: ap-southeast-1
+      - key: STORAGE_S3_ACCESS_KEY
+        sync: false
+      - key: STORAGE_S3_SECRET_KEY
+        sync: false
+      - key: ADMIN_MAIN_1_EMAIL
+        sync: false
+      - key: ADMIN_MAIN_1_PASSWORD
+        sync: false
+      - key: ADMIN_MAIN_1_NAME
+        sync: false
+      - key: ADMIN_MAIN_2_EMAIL
+        sync: false
+      - key: ADMIN_MAIN_2_PASSWORD
+        sync: false
+      - key: ADMIN_MAIN_2_NAME
+        sync: false
+      - key: ADMIN_MAIN_3_EMAIL
+        sync: false
+      - key: ADMIN_MAIN_3_PASSWORD
+        sync: false
+      - key: ADMIN_MAIN_3_NAME
+        sync: false
